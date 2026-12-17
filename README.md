@@ -4,8 +4,8 @@ Proyecto final de Tópicos Especiales II (UTP). Todo el proyecto se opera como c
 
 ## Flujo
 1. `intent/services.yml` declara la intención.
-2. `scripts/render.py` genera `configs/*.cfg` (Arista EOS) con la plantilla Jinja2.
-3. `lab/topology.clab.yml` (Containerlab) levanta tres routers cEOS y el nodo `srv` (NTP y syslog).
+2. `scripts/render.py` genera `configs/*.cfg` (Arista EOS) con la plantilla Jinja2. //no se ejecuta(opcional)
+3. `lab/topology.clab.yml` (Containerlab) levanta tres routers cEOS y el nodo `srv` (NTP y syslog). // no se ejecuta (opcional)
 4. `tests/test_intent.py` valida alcanzabilidad y OSPF con Batfish.
 5. `scripts/extract_facts.py` + `policies/*.rego` evalúan las políticas con OPA.
 6. `.github/workflows/validate.yml` ejecuta la validación en cada cambio y cada noche.
