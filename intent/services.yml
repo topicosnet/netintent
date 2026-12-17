@@ -6,7 +6,7 @@ devices:
     syslog_servers: [192.168.100.200]
     ospf: {process: 1, area: 0}
     interfaces:
-      - {name: Loopback0, ip: 1.1.1.1/32, desc: "Loopback R1", ospf: true}
+      - {name: Loopback0, ip: 1.1.1.1/32, desc: "Loopback principal R1", ospf: true}
       - {name: Ethernet1, ip: 10.0.12.1/30, desc: "Enlace a R2", ospf: true}
       - {name: Ethernet2, ip: 10.0.13.1/30, desc: "Enlace a R3", ospf: true}
   r2:
