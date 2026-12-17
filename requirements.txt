@@ -1,0 +1,6 @@
+pybatfish
+pandas
+pyyaml
+jinja2
+pytest
+netmiko

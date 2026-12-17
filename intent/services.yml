@@ -1,0 +1,36 @@
+devices:
+  r1:
+    router_id: 1.1.1.1
+    mgmt_ip: 192.168.100.11
+    ntp_servers: [192.168.100.200]
+    syslog_servers: [192.168.100.200]
+    ospf: {process: 1, area: 0}
+    interfaces:
+      - {name: Loopback0, ip: 1.1.1.1/32, desc: "Loopback R1", ospf: true}
+      - {name: Ethernet1, ip: 10.0.12.1/30, desc: "Enlace a R2", ospf: true}
+      - {name: Ethernet2, ip: 10.0.13.1/30, desc: "Enlace a R3", ospf: true}
+  r2:
+    router_id: 2.2.2.2
+    mgmt_ip: 192.168.100.12
+    ntp_servers: [192.168.100.200]
+    syslog_servers: [192.168.100.200]
+    ospf: {process: 1, area: 0}
+    interfaces:
+      - {name: Loopback0, ip: 2.2.2.2/32, desc: "Loopback R2", ospf: true}
+      - {name: Ethernet1, ip: 10.0.12.2/30, desc: "Enlace a R1", ospf: true}
+      - {name: Ethernet2, ip: 10.0.23.1/30, desc: "Enlace a R3", ospf: true}
+  r3:
+    router_id: 3.3.3.3
+    mgmt_ip: 192.168.100.13
+    ntp_servers: [192.168.100.200]
+    syslog_servers: [192.168.100.200]
+    ospf: {process: 1, area: 0}
+    interfaces:
+      - {name: Loopback0, ip: 3.3.3.3/32, desc: "Loopback R3", ospf: true}
+      - {name: Ethernet1, ip: 10.0.13.2/30, desc: "Enlace a R1", ospf: true}
+      - {name: Ethernet2, ip: 10.0.23.2/30, desc: "Enlace a R2", ospf: true}
+
+services:
+  - {name: r1-a-r2, src: r1, dst_ip: 2.2.2.2}
+  - {name: r1-a-r3, src: r1, dst_ip: 3.3.3.3}
+  - {name: r2-a-r3, src: r2, dst_ip: 3.3.3.3}

@@ -1,0 +1,7 @@
+.venv/
+facts.json
+snapshot/
+running/
+evidencias/
+__pycache__/
+intent-report.xml

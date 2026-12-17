@@ -1,0 +1,33 @@
+name: validacion-red
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 3 * * *"
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    services:
+      batfish:
+        image: batfish/allinone
+        ports: ["9997:9997", "9996:9996"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - uses: open-policy-agent/setup-opa@v2
+      - run: pip install -r requirements.txt
+      - run: python scripts/render.py
+      - run: pytest -v tests/ --junitxml=intent-report.xml
+      - run: opa test policies/ -v
+      - run: python scripts/extract_facts.py
+      - run: opa eval --fail-defined -f pretty -d policies/ -i facts.json "data.netintent.compliance.deny[_]"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reportes
+          path: |
+            intent-report.xml
+            facts.json

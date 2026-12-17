@@ -1,0 +1,40 @@
+# Laboratorio como código (Containerlab). Los routers cargan las configuraciones
+# generadas por render.py como startup-config.
+name: netintent
+
+mgmt:
+  network: netintent-mgmt
+  ipv4-subnet: 192.168.100.0/24
+  ipv4-gw: 192.168.100.1
+
+topology:
+  kinds:
+    ceos:
+      image: ceos:4.32.0F          # imagen de Arista importada con "docker import"
+  nodes:
+    r1:
+      kind: ceos
+      mgmt-ipv4: 192.168.100.11
+      startup-config: ../configs/r1.cfg
+    r2:
+      kind: ceos
+      mgmt-ipv4: 192.168.100.12
+      startup-config: ../configs/r2.cfg
+    r3:
+      kind: ceos
+      mgmt-ipv4: 192.168.100.13
+      startup-config: ../configs/r3.cfg
+    srv:                            # servicios de soporte: NTP y syslog
+      kind: linux
+      image: alpine:3.20
+      mgmt-ipv4: 192.168.100.200
+      binds:
+        - srv/chrony.conf:/etc/chrony/chrony.conf
+        - srv/rsyslog.conf:/etc/rsyslog.conf
+      cmd: sleep infinity
+      exec:
+        - sh -c "apk add --no-cache chrony rsyslog && chronyd -x -f /etc/chrony/chrony.conf && rsyslogd -f /etc/rsyslog.conf"
+  links:
+    - endpoints: ["r1:eth1", "r2:eth1"]   # 10.0.12.0/30
+    - endpoints: ["r1:eth2", "r3:eth1"]   # 10.0.13.0/30
+    - endpoints: ["r2:eth2", "r3:eth2"]   # 10.0.23.0/30

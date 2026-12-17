@@ -1,0 +1,43 @@
+! Command: show running-config
+! device: {{ name }} (cEOSLab)
+!
+hostname {{ name }}
+!
+service routing protocols model multi-agent
+!
+ip routing
+!
+username admin privilege 15 role network-admin secret admin
+!
+{% for s in dev.ntp_servers %}
+ntp server {{ s }}
+{% endfor %}
+{% for s in dev.syslog_servers %}
+logging host {{ s }}
+{% endfor %}
+!
+management telnet
+   shutdown
+!
+interface Management0
+   description Gestion
+   ip address {{ dev.mgmt_ip }}/24
+!
+{% for i in dev.interfaces %}
+interface {{ i.name }}
+{% if i.desc %}
+   description {{ i.desc }}
+{% endif %}
+{% if not i.name.startswith("Loopback") %}
+   no switchport
+{% endif %}
+   ip address {{ i.ip }}
+!
+{% endfor %}
+router ospf {{ dev.ospf.process }}
+   router-id {{ dev.router_id }}
+{% for i in dev.interfaces if i.ospf %}
+   network {{ i.network }} area {{ dev.ospf.area_id }}
+{% endfor %}
+!
+end
