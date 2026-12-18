@@ -12,7 +12,7 @@ devices:
   r2:
     router_id: 2.2.2.2
     mgmt_ip: 192.168.100.12
-    ntp_servers: [192.168.100.200]
+    ntp_servers: []
     syslog_servers: [192.168.100.200]
     ospf: {process: 1, area: 0}
     interfaces:
